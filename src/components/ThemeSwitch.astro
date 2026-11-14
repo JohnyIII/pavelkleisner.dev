@@ -25,9 +25,10 @@ const labelLight = lang === "cz" ? "Světlý režim" : "Light mode";
     const KEY = "pavelkleisner-theme";
     const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
 
-    function apply(theme: string) {
+    // Ukládá se jen volba kliknutím; bez ní web sleduje vzhled systému.
+    function apply(theme: string, persist = false) {
         document.documentElement.dataset.theme = theme;
-        try { localStorage.setItem(KEY, theme); } catch {}
+        if (persist) { try { localStorage.setItem(KEY, theme); } catch {} }
         if (btn) {
             const next = theme === "paper" ? "void" : "paper";
             btn.setAttribute("aria-label", next === "paper" ? btn.dataset.labelLight ?? "" : btn.dataset.labelDark ?? "");
@@ -41,6 +42,12 @@ const labelLight = lang === "cz" ? "Světlý režim" : "Light mode";
 
     btn?.addEventListener("click", () => {
         const current = document.documentElement.dataset.theme === "paper" ? "paper" : "void";
-        apply(current === "paper" ? "void" : "paper");
+        apply(current === "paper" ? "void" : "paper", true);
+    });
+
+    window.matchMedia?.("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+        let stored: string | null = null;
+        try { stored = localStorage.getItem(KEY); } catch {}
+        if (!stored) apply(e.matches ? "paper" : "void");
     });
 </script>

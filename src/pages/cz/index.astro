@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Now from "@/components/Now.astro";
 import AiSection from "@/components/AiSection.astro";
-import { level, xp } from "@/data/level";
+import { level } from "@/data/level";
 ---
 
 <Layout title="Pavel Kleisner - Senior backend vývojář, team lead & AI nástroje">
@@ -10,7 +10,7 @@ import { level, xp } from "@/data/level";
     <section class="hero">
         <img class="avatar" src="/pavel.jpg" alt="Pavel Kleisner" width="300" height="300" />
         <div>
-            <p class="kicker">Senior backend vývojář · team lead · AI nástroje · <b>level {level}</b></p>
+            <p class="kicker">Senior backend vývojář a&nbsp;team lead, <b>připravený na další misi</b></p>
             <h1>Pavel Kleisner</h1>
             <p class="sub">Stavím a&nbsp;držím v&nbsp;chodu backendové systémy v&nbsp;Kotlinu, Javě, Springu a&nbsp;PostgreSQL: integrace, releasy a&nbsp;produkční problémy. Stavím i&nbsp;malé nástroje, díky kterým můžou AI agenti pracovat s&nbsp;reálnými systémy.</p>
             <div class="actions">
@@ -25,11 +25,11 @@ import { level, xp } from "@/data/level";
         </div>
     </section>
 
-    <dl class="sheet" aria-label="Karta postavy">
-        <div><dt>Třída</dt><dd>Backend vývojář / AI nástroje</dd></div>
-        <div><dt>Level</dt><dd>{level} let v&nbsp;produkci</dd><dd class="xp" title={`${xp} % do levelu ${level + 1}`}><span style={`width:${xp}%`}></span></dd></div>
+    <dl class="sheet" aria-label="Spis">
+        <div><dt>Specializace</dt><dd>Backend vývojář / AI nástroje</dd></div>
+        <div><dt>V terénu</dt><dd>{level} let v&nbsp;produkci</dd></div>
         <div><dt>Základna</dt><dd>U&nbsp;Prahy, na dálku</dd></div>
-        <div class="lfg"><dt>Parta</dt><dd>Volný pro zakázky</dd></div>
+        <div class="lfg"><dt>Stav</dt><dd>Volný pro zakázky</dd></div>
     </dl>
 
     <div class="book">
@@ -48,7 +48,7 @@ import { level, xp } from "@/data/level";
                 <h2>Zkušenosti</h2>
                 <div class="quests">
                     <article class="quest">
-                        <div class="quest-head"><span class="badge b-main">Hlavní quest</span><h3>TSM / CETIN</h3><span class="when">2020 – dnes</span></div>
+                        <div class="quest-head"><span class="badge b-main">Hlavní mise</span><h3>TSM / CETIN</h3><span class="when">2020 – dnes</span></div>
                         <p class="role">Senior backend a&nbsp;integrace, team lead</p>
                         <div class="quest-body split">
                             <p>Služby v&nbsp;Kotlinu a&nbsp;Javě nad PostgreSQL pro servisní platformu telekomunikačního operátora: B2B toky, change management, integrace s&nbsp;partnery a&nbsp;analýza incidentů.</p>
@@ -60,15 +60,15 @@ import { level, xp } from "@/data/level";
                         </div>
                     </article>
                     <article class="quest">
-                        <div class="quest-head"><span class="badge b-side">Vedlejší quest</span><h3>Nordic web</h3><span class="when">2024 – dnes, podle potřeby</span></div>
+                        <div class="quest-head"><span class="badge b-side">Vedlejší operace</span><h3>Nordic web</h3><span class="when">2024 – dnes, podle potřeby</span></div>
                         <p class="role">Průběžná spolupráce na webové aplikaci v&nbsp;Djangu, cílené změny podle potřeby.</p>
                     </article>
                     <article class="quest past">
-                        <div class="quest-head"><span class="badge b-done">Splněno</span><h3>MNCP</h3><span class="when">2018 – 2021</span></div>
+                        <div class="quest-head"><span class="badge b-done">Mise splněna</span><h3>MNCP</h3><span class="when">2018 – 2021</span></div>
                         <p class="role">Full-stack v&nbsp;Kotlinu/Springu a&nbsp;Angularu: autentizace, exporty, archivy, měřicí dávky.</p>
                     </article>
                     <article class="quest past">
-                        <div class="quest-head"><span class="badge b-done">Splněno</span><h3>ZIS</h3><span class="when">2017 – 2018</span></div>
+                        <div class="quest-head"><span class="badge b-done">Mise splněna</span><h3>ZIS</h3><span class="when">2017 – 2018</span></div>
                         <p class="role">Enterprise Java a&nbsp;ZK. Tady jsem se naučil dodat funkci od začátku do konce.</p>
                     </article>
                 </div>

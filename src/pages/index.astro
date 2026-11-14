@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Now from "@/components/Now.astro";
 import AiSection from "@/components/AiSection.astro";
-import { level, xp } from "@/data/level";
+import { level } from "@/data/level";
 ---
 
 <Layout title="Pavel Kleisner - Senior Backend Engineer, Team Lead & AI Tooling">
@@ -10,7 +10,7 @@ import { level, xp } from "@/data/level";
     <section class="hero">
         <img class="avatar" src="/pavel.jpg" alt="Pavel Kleisner" width="300" height="300" />
         <div>
-            <p class="kicker">Senior backend engineer · team lead · AI tooling · <b>level {level}</b></p>
+            <p class="kicker">Senior backend engineer and team lead, <b>ready for the next mission</b></p>
             <h1>Pavel Kleisner</h1>
             <p class="sub">I build and look after backend systems in Kotlin, Java, Spring and PostgreSQL: integrations, releases and production issues. I also build small tools that let AI agents work with real systems.</p>
             <div class="actions">
@@ -25,11 +25,11 @@ import { level, xp } from "@/data/level";
         </div>
     </section>
 
-    <dl class="sheet" aria-label="Character sheet">
-        <div><dt>Class</dt><dd>Backend engineer / AI tooling</dd></div>
-        <div><dt>Level</dt><dd>{level} years in production</dd><dd class="xp" title={`${xp} % to level ${level + 1}`}><span style={`width:${xp}%`}></span></dd></div>
-        <div><dt>Home base</dt><dd>Near Prague, remote</dd></div>
-        <div class="lfg"><dt>Party status</dt><dd>Open to contracts</dd></div>
+    <dl class="sheet" aria-label="Dossier">
+        <div><dt>Specialization</dt><dd>Backend engineer / AI tooling</dd></div>
+        <div><dt>In the field</dt><dd>{level} years in production</dd></div>
+        <div><dt>Base of operations</dt><dd>Near Prague, remote</dd></div>
+        <div class="lfg"><dt>Status</dt><dd>Open to contracts</dd></div>
     </dl>
 
     <div class="book">
@@ -48,7 +48,7 @@ import { level, xp } from "@/data/level";
                 <h2>Experience</h2>
                 <div class="quests">
                     <article class="quest">
-                        <div class="quest-head"><span class="badge b-main">Main quest</span><h3>TSM / CETIN</h3><span class="when">2020 – now</span></div>
+                        <div class="quest-head"><span class="badge b-main">Main mission</span><h3>TSM / CETIN</h3><span class="when">2020 – now</span></div>
                         <p class="role">Senior backend and integration engineer, team lead</p>
                         <div class="quest-body split">
                             <p>Kotlin and Java services on PostgreSQL for a telco operator's service platform: B2B flows, change management, partner integrations and incident analysis.</p>
@@ -60,15 +60,15 @@ import { level, xp } from "@/data/level";
                         </div>
                     </article>
                     <article class="quest">
-                        <div class="quest-head"><span class="badge b-side">Side quest</span><h3>Nordic web</h3><span class="when">2024 – now, on demand</span></div>
+                        <div class="quest-head"><span class="badge b-side">Side op</span><h3>Nordic web</h3><span class="when">2024 – now, on demand</span></div>
                         <p class="role">Ongoing work on a Django web application, focused changes when they're needed.</p>
                     </article>
                     <article class="quest past">
-                        <div class="quest-head"><span class="badge b-done">Completed</span><h3>MNCP</h3><span class="when">2018 – 2021</span></div>
+                        <div class="quest-head"><span class="badge b-done">Mission complete</span><h3>MNCP</h3><span class="when">2018 – 2021</span></div>
                         <p class="role">Full-stack Kotlin/Spring and Angular: authentication, exports, archives, measurement batches.</p>
                     </article>
                     <article class="quest past">
-                        <div class="quest-head"><span class="badge b-done">Completed</span><h3>ZIS</h3><span class="when">2017 – 2018</span></div>
+                        <div class="quest-head"><span class="badge b-done">Mission complete</span><h3>ZIS</h3><span class="when">2017 – 2018</span></div>
                         <p class="role">Enterprise Java and ZK. Where I learned to deliver a feature end to end.</p>
                     </article>
                 </div>

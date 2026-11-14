@@ -21,10 +21,13 @@ const defaults = {
 const pageTitle = title ?? defaults[lang].title;
 const pageDescription = description ?? defaults[lang].description;
 
-const buildDate = new Date().toISOString().slice(0, 10);
+// Datum v lidském formátu: „14. 11. 2026“ / „14 November 2026“, v pražském čase.
+const buildDate = new Intl.DateTimeFormat(lang === "cz" ? "cs-CZ" : "en-GB", lang === "cz"
+    ? { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Prague" }
+    : { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Prague" }).format(new Date());
 const labels = lang === "cz"
-    ? { source: "Zdrojový kód webu", updated: "Upraveno" }
-    : { source: "Source of this site", updated: "Updated" };
+    ? { source: "Zdrojový kód webu", updated: "Upraveno", look: "Vzhled", chapters: "Kapitoly", tiles: "Dlaždice" }
+    : { source: "Source of this site", updated: "Updated", look: "Look", chapters: "Chapters", tiles: "Tiles" };
 
 const siteUrl = "https://pavelkleisner.dev";
 const pairs = [["/", "/cz/"], ["/about/", "/cz/o-mne/"], ["/projects/", "/cz/projekty/"], ["/contact/", "/cz/kontakt/"], ["/ai/", "/cz/ai/"]];
@@ -55,7 +58,7 @@ const personSchema = {
 ---
 
 <!doctype html>
-<html lang={lang === "cz" ? "cs" : "en"} data-theme="void">
+<html lang={lang === "cz" ? "cs" : "en"} data-theme="void" data-style="chapters">
 <head>
 	<meta charset="utf-8" />
 	<Fragment set:html={`<!--
@@ -66,6 +69,10 @@ const personSchema = {
 	-->`} />
 	<script is:inline>
 		(function () {
+			try {
+				var style = localStorage.getItem("pavelkleisner-style");
+				if (style === "chapters" || style === "tiles") document.documentElement.dataset.style = style;
+			} catch {}
 			try {
 				var stored = localStorage.getItem("pavelkleisner-theme");
 				if (stored === "void" || stored === "paper") {
@@ -80,6 +87,8 @@ const personSchema = {
 		})();
 	</script>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#141519" media="(prefers-color-scheme: dark)" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<title>{pageTitle}</title>
 	<meta name="description" content={pageDescription} />
@@ -123,6 +132,11 @@ const personSchema = {
 			<a href="https://github.com/JohnyIII" target="_blank" rel="noopener noreferrer">GitHub</a>
 			<a href="https://www.linkedin.com/in/pavel-kleisner-895989129/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 		</div>
+		<div class="style-switch" role="group" aria-label={labels.look}>
+			<span>{labels.look}</span>
+			<button type="button" data-style-set="chapters" aria-pressed="true">{labels.chapters}</button>
+			<button type="button" data-style-set="tiles" aria-pressed="false">{labels.tiles}</button>
+		</div>
 		<div class="footer-meta">
 			<span>{labels.updated} {buildDate}</span>
 			<a href="https://github.com/JohnyIII/pavelkleisner.dev" target="_blank" rel="noopener noreferrer">{labels.source}</a>
@@ -130,6 +144,16 @@ const personSchema = {
 	</div>
 </footer>
 <script>
+	// Přepínač stylu: volba se uloží, výchozí jsou „kapitoly“.
+	const styleButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-style-set]")];
+	const syncStyle = () => styleButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.styleSet === document.documentElement.dataset.style)));
+	syncStyle();
+	styleButtons.forEach((b) => b.addEventListener("click", () => {
+		document.documentElement.dataset.style = b.dataset.styleSet;
+		try { localStorage.setItem("pavelkleisner-style", b.dataset.styleSet ?? "chapters"); } catch {}
+		syncStyle();
+	}));
+
 	// Obsah vlevo zvýrazní sekci, ve které právě jsem.
 	const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a[href^='#']")];
 	if (links.length) {
