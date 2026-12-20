@@ -10,11 +10,11 @@ import { level } from "@/data/level";
     <section class="hero">
         <img class="avatar" src="/pavel.jpg" alt="Pavel Kleisner" width="300" height="300" />
         <div>
-            <p class="kicker">Senior backend vývojář a&nbsp;team lead, <b>připravený na další misi</b></p>
+            <p class="kicker">Senior backend vývojář a&nbsp;team lead, <b>rád vezmu menší misi vedle</b></p>
             <h1>Pavel Kleisner</h1>
-            <p class="sub">Stavím a&nbsp;držím v&nbsp;chodu backendové systémy v&nbsp;Kotlinu, Javě, Springu a&nbsp;PostgreSQL: integrace, releasy a&nbsp;produkční problémy. Stavím i&nbsp;malé nástroje, díky kterým můžou AI agenti pracovat s&nbsp;reálnými systémy.</p>
+            <p class="sub">Stavím a&nbsp;držím v&nbsp;chodu backendové systémy v&nbsp;Kotlinu, Javě, Springu a&nbsp;PostgreSQL: integrace, releasy a&nbsp;produkční problémy. Píšu i&nbsp;malé nástroje, díky kterým můžou AI agenti pracovat s&nbsp;reálnými systémy.</p>
             <div class="actions">
-                <a class="btn" href="mailto:contact@pavelkleisner.dev">contact@pavelkleisner.dev</a>
+                <!--email_off--><a class="btn" href="mailto:contact@pavelkleisner.dev">contact@pavelkleisner.dev</a><!--/email_off-->
                 <a href="/cz/projekty/">Projekty a&nbsp;zkušenosti</a>
             </div>
             <nav class="jump" aria-label="Na této stránce">
@@ -27,9 +27,9 @@ import { level } from "@/data/level";
 
     <dl class="sheet" aria-label="Spis">
         <div><dt>Specializace</dt><dd>Backend vývojář / AI nástroje</dd></div>
-        <div><dt>V terénu</dt><dd>{level} let v&nbsp;produkci</dd></div>
+        <div><dt>V&nbsp;terénu</dt><dd>{level} let v&nbsp;produkci</dd></div>
         <div><dt>Základna</dt><dd>U&nbsp;Prahy, na dálku</dd></div>
-        <div class="lfg"><dt>Stav</dt><dd>Volný pro zakázky</dd></div>
+        <div class="lfg"><dt>Stav</dt><dd>Dlouhodobě na TSM / CETIN, rád vezmu menší projekt vedle</dd></div>
     </dl>
 
     <div class="book">
@@ -49,12 +49,13 @@ import { level } from "@/data/level";
                 <div class="quests">
                     <article class="quest">
                         <div class="quest-head"><span class="badge b-main">Hlavní mise</span><h3>TSM / CETIN</h3><span class="when">2020 – dnes</span></div>
-                        <p class="role">Senior backend a&nbsp;integrace, team lead</p>
+                        <p class="role">Senior backend a&nbsp;integrační vývojář, team lead</p>
                         <div class="quest-body split">
                             <p>Služby v&nbsp;Kotlinu a&nbsp;Javě nad PostgreSQL pro servisní platformu telekomunikačního operátora: B2B toky, change management, integrace s&nbsp;partnery a&nbsp;analýza incidentů.</p>
                             <ul class="objectives">
                                 <li>Vedl jsem produkční rollout verze 2.2</li>
                                 <li>Vedl jsem produkční rollout verze 2.4: 12 repozitářů, noční přepnutí</li>
+                                <li>Odvedl jsem největší část práce na upgradu 2.4 v&nbsp;týmu 11 lidí, na kritické platformě, na které operátor každý den stojí</li>
                                 <li>Našel jsem příčinu ~30 produkčních incidentů po přechodu na 2.4</li>
                                 <li>Jádro týmu u&nbsp;verze 1.5</li>
                             </ul>
@@ -80,6 +81,7 @@ import { level } from "@/data/level";
                 <dl class="rows">
                     <div><dt>Integrace</dt><dd>B2B API, kontrakty zpráv, retry a&nbsp;chyby, které se ukážou až ve chvíli, kdy se připojí systém partnera.</dd></div>
                     <div><dt>Releasy</dt><dd>Nové verze platformy do reálných prostředí: stará data, zpětná kompatibilita, pořadí rolloutu a&nbsp;cesta zpět.</dd></div>
+                    <div><dt>Výkon a&nbsp;spolehlivost</dt><dd>Pomalé dotazy, velikost poolů a&nbsp;JVM, deadlocky a&nbsp;souběhy, měřené na skutečných datech dřív, než se cokoli změní.</dd></div>
                     <div><dt>Ladění produkce</dt><dd>Logy, metriky, databáze a&nbsp;znalost domény dohromady, dokud není jasná příčina.</dd></div>
                     <div><dt>Architektura</dt><dd>Malé bezpečné změny, jasně pojmenovaná pravidla a&nbsp;rozumné hranice služeb.</dd></div>
                 </dl>
@@ -112,9 +114,9 @@ import { level } from "@/data/level";
     <section class="party">
         <div>
             <h2>Hledáte backend vývojáře?</h2>
-            <p>Dlouhodobě i&nbsp;na konkrétní zakázku: backend, integrace, produkční releasy a&nbsp;nástroje pro AI agenty.</p>
+            <p>Menší, ohraničený projekt vedle: backend, integrace, produkční releasy a&nbsp;nástroje pro AI agenty.</p>
         </div>
-        <a href="mailto:contact@pavelkleisner.dev">contact@pavelkleisner.dev</a>
+        <!--email_off--><a href="mailto:contact@pavelkleisner.dev">contact@pavelkleisner.dev</a><!--/email_off-->
     </section>
 
 </Layout>
